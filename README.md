@@ -45,6 +45,6 @@ Email header analysis · SPF/DKIM/DMARC · Threat intelligence (VirusTotal) · S
 
 ## 👤 About me
 
-**Shenee**, SOC analyst with a background in healthcare laboratory quality control. CompTIA Security+ · MBA.
+**Ren**, SOC analyst with a background in healthcare laboratory quality control. CompTIA Security+ · MBA.
 
 🔗 *[Add your LinkedIn]*
