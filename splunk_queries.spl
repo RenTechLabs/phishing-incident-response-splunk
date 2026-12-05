@@ -1,0 +1,21 @@
+`comment("Splunk queries used in the MediSure phishing investigation. Data: medicure_phishing_combined_logs.csv")`
+
+`comment("1 - Users who visited the phishing domains (proxy logs)")`
+source="medicure_phishing_combined_logs.csv" log_type=proxy
+(url_domain="sign.in" OR url_domain="access-accsecurity.com")
+| stats count by user, src_ip, url_domain
+
+`comment("2 - Internal computers that connected to the attacker's IPs (firewall logs)")`
+source="medicure_phishing_combined_logs.csv" log_type=firewall
+(dest_ip="89.144.44.41" OR dest_ip="103.225.77.255")
+| stats count by src_ip, dest_ip
+
+`comment("3 - Sign-ins from Russia (authentication logs)")`
+source="medicure_phishing_combined_logs.csv" log_type=auth location="Russia"
+| stats count by user, result, location
+
+`comment("4 - All phishing-related events by user")`
+source="medicure_phishing_combined_logs.csv"
+(url_domain="sign.in" OR url_domain="access-accsecurity.com" OR dest_ip="89.144.44.41"
+ OR dest_ip="103.225.77.255" OR location="Russia")
+| stats count by user

@@ -1,0 +1,14 @@
+type,indicator,role,confidence,action
+ipv4,89.144.44.41,Sending mail server (blacklisted),high,block
+ipv4,199.191.50.11,Resolved IP of phishing link domain,medium,block
+ipv4,103.225.77.255,Decoy sign-in IP in email body (phishing-kit artifact),low,watchlist
+domain,access-accsecurity.com,Sender domain,high,block
+domain,atujpdfghher.co.uk,Originating host (HELO),high,block
+domain,sign.in,Phishing link destination,high,block
+domain,resultsearchnow.com,Redirect target of phishing link,medium,watchlist
+domain,thebandalisty.com,Tracking pixel host,high,block
+url,https://sign.in/,Credential phishing link,high,block
+email,no-reply@access-accsecurity.com,Sender address,high,block
+email,solutionteamrecognizd03@gmail.com,Reply-To address,high,block
+subject,Microsoft account unusual sign in activity,Email subject,medium,hunt
+message_id,06550bd4-ce4e-4e8c-acf9-f8936085be09,Message-ID,high,purge
